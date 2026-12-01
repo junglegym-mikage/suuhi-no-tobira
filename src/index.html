@@ -55,6 +55,12 @@ form.diag label{font-size:.8rem;letter-spacing:.15em;color:var(--ink-soft)}
 .fields select{min-width:5em}
 button.go{font-family:var(--f-display);font-weight:700;font-size:1.05rem;letter-spacing:.2em;background:var(--ink);color:var(--paper);border:0;padding:14px 20px;cursor:pointer;border-radius:2px}
 button.go:hover{background:var(--seal)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
+.modes button{font:inherit;font-weight:700;padding:12px 8px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:2px}
+.modes button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.modes+form.diag,form.diag+form.diag{margin-top:8px}
+.who{display:grid;gap:6px}
+.who b{font-size:.9rem}
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .err{color:var(--seal);font-size:.85rem;margin:0}
 
@@ -108,7 +114,11 @@ footer.site a{color:var(--ink-soft)}
     <section class="hero">
       <div>
         <h1>生まれた日の数字が、<br>あなたの扉をひらく。</h1>
-        <p class="lead">生年月日を入れるだけ。数秘術で導く「運命数」から、あなたの本質と、2026年の流れを読み解きます。登録不要・無料。</p>
+        <p class="lead" id="lead">生年月日を入れるだけ。数秘術で導く「運命数」から、あなたの本質と、2026年の流れを読み解きます。登録不要・無料。</p>
+        <div class="modes" role="group" aria-label="診断の種類">
+          <button type="button" id="mode-solo" aria-pressed="true">ひとりで診断</button>
+          <button type="button" id="mode-pair" aria-pressed="false">ふたりの相性</button>
+        </div>
         <form class="diag" id="diag" novalidate>
           <label for="y">生年月日</label>
           <div class="fields">
@@ -118,6 +128,25 @@ footer.site a{color:var(--ink-soft)}
           </div>
           <p class="err" id="err" hidden></p>
           <button class="go" type="submit">とびらをひらく</button>
+        </form>
+        <form class="diag" id="pair" novalidate hidden>
+          <label>ふたりの生年月日（無料・登録不要）</label>
+          <div class="who"><b>あなた</b>
+            <div class="fields">
+              <input id="py1" inputmode="numeric" placeholder="1996" maxlength="4" aria-label="あなたの生まれた年"> 年
+              <select id="pm1" aria-label="あなたの生まれた月"></select> 月
+              <select id="pd1" aria-label="あなたの生まれた日"></select> 日
+            </div>
+          </div>
+          <div class="who"><b>お相手</b>
+            <div class="fields">
+              <input id="py2" inputmode="numeric" placeholder="1994" maxlength="4" aria-label="お相手の生まれた年"> 年
+              <select id="pm2" aria-label="お相手の生まれた月"></select> 月
+              <select id="pd2" aria-label="お相手の生まれた日"></select> 日
+            </div>
+          </div>
+          <p class="err" id="perr" hidden></p>
+          <button class="go" type="submit">ふたりの相性をみる</button>
         </form>
       </div>
       <div class="numeral-strip" id="strip" aria-hidden="true"></div>
@@ -290,6 +319,27 @@ $("diag").addEventListener("submit",e=>{
 // 前回の入力を復元（なければ例として1996/8/12を表示）
 (function(){let s=null;try{s=JSON.parse(localStorage.getItem("suuhi-birth"))}catch(_){}
   s=s||{y:1996,m:8,d:12};$("y").value=s.y;mSel.value=s.m;fillDays();dSel.value=s.d;})();
+// ふたりの相性（生年月日ふたり分 → 運命数どうしの相性ページへ）
+(function(){
+  const fill=(ms,ds,ys)=>{for(let i=1;i<=12;i++)ms.add(new Option(i,i));
+    const f=()=>{const y=Number(ys.value)||2000,max=new Date(y,Number(ms.value),0).getDate(),cur=Number(ds.value)||1;ds.innerHTML="";for(let i=1;i<=max;i++)ds.add(new Option(i,i));ds.value=Math.min(cur,max)};
+    f();ms.addEventListener("change",f);ys.addEventListener("change",f)};
+  fill($("pm1"),$("pd1"),$("py1"));fill($("pm2"),$("pd2"),$("py2"));
+  const solo=$("diag"),pair=$("pair"),bs=$("mode-solo"),bp=$("mode-pair");
+  const lead=$("lead"),soloLead=lead.textContent,pairLead="ふたりの生年月日を入れるだけ。数秘術の「運命数」で、ふたりの相性を読み解きます。登録不要・無料。";
+  const show=m=>{const p=m==="pair";lead.textContent=p?pairLead:soloLead;pair.hidden=!p;solo.hidden=p;bp.setAttribute("aria-pressed",p);bs.setAttribute("aria-pressed",!p)};
+  bs.addEventListener("click",()=>show("solo"));bp.addEventListener("click",()=>show("pair"));
+  // SNS（Instagram・Threads）から来た人には「ふたりの相性」を先に見せる。検索・サイト内から来た人は今までどおり
+  const ref=document.referrer||"",inner=ref.indexOf(location.host)>=0,search=/google\.|yahoo\.|bing\.|duckduckgo\./.test(ref);
+  if(location.hash==="#pair"||(location.hash!=="#solo"&&!inner&&!search))show("pair");
+  pair.addEventListener("submit",e=>{e.preventDefault();const err=$("perr"),v=[];
+    for(const k of [1,2]){const ys=$("py"+k).value,y=Number(ys);
+      if(!/^\d{4}$/.test(ys)||y<1900||y>NOW_YEAR){err.textContent=`${k===1?"あなた":"お相手"}の生まれた年を4桁の数字で入れてください（1900〜${NOW_YEAR}）。`;err.hidden=false;return}
+      v.push(lifePath(y,Number($("pm"+k).value),Number($("pd"+k).value)).n)}
+    err.hidden=true;const a=Math.min(v[0],v[1]),b=Math.max(v[0],v[1]);
+    if(typeof gtag==="function")gtag("event","pair_diagnosis");
+    location.href=`compat/${a}-${b}.html`});
+})();
 // 決済リンクが設定されたら有効化
 const PAYMENT_LINK="https://suuhinotobira.stores.jp/items/6ad96e649e2872f0141245c3";
 if(PAYMENT_LINK){const b=$("buy");b.href=PAYMENT_LINK;b.removeAttribute("aria-disabled");b.textContent="鑑定書を申し込む";b.nextElementSibling.textContent="お申し込みはSTORESのショップで受け付けています。注文時の備考欄に生年月日とお名前のローマ字をご記入ください。";}
