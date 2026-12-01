@@ -127,7 +127,16 @@ CSTYLE = STYLE.replace("</style>", """
 .calc{background:var(--card);border:1px solid var(--line);padding:16px;margin-top:16px;display:grid;gap:8px}
 .calc input{font:inherit;padding:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);width:10em}
 .calc button{font:inherit;font-weight:700;background:var(--ink);color:var(--paper);border:0;padding:10px 16px;cursor:pointer;justify-self:start}
+.samples{display:flex;gap:8px;overflow-x:auto;padding-block:8px;margin-bottom:4px}
+.samples img{width:132px;height:auto;flex:0 0 auto;border:1px solid var(--line);background:#fff}
+.cta.mid{margin-top:28px}
 </style>""")
+PAIR_URL = "https://suuhinotobira.stores.jp/items/6ad97e7c10a5c693044ffbde"
+MID_CTA = f'''<div class="cta mid"><strong>おふたりの名前と生年月日で読む「ふたりの相性鑑定書」</strong>
+<p>このページは運命数どうしの相性です。鑑定書では、誕生数・表現数・ソウル数も合わせて、おふたりだけの読み解きをPDF（約8ページ）にまとめます。2,980円（税込）。決済完了後、3営業日以内にメールでお届けします。</p>
+<div class="samples" aria-label="相性鑑定書の見本"><img src="../samples/pair-1.jpg" alt="相性鑑定書の見本：表紙" loading="lazy" width="350" height="496"><img src="../samples/pair-2.jpg" alt="相性鑑定書の見本：ふたりの数字" loading="lazy" width="350" height="496"><img src="../samples/pair-4.jpg" alt="相性鑑定書の見本：ふたりの関係" loading="lazy" width="350" height="496"></div>
+<p style="font-size:.8rem;color:var(--soft);margin:0">見本（架空の人物で作成）。実際はおふたりの生年月日とお名前で作成します。</p>
+<a class="btn" href="{PAIR_URL}">相性鑑定書を見る</a></div>'''
 
 def level(a, b):
     if a == b: return ("似た者同士", "同じ数字どうし。考え方や大切にしているものが近く、言葉にしなくても通じ合いやすい組み合わせです。そのぶん、苦手なことも同じになりやすいので、補い合う工夫がポイントです。")
@@ -160,6 +169,7 @@ def pair_page(a, b):
 <dl class="facts"><dt>運命数{a}</dt><dd><a href="../number/{a}.html">{A['name']}</a>（{A['kw']}）</dd><dt>運命数{b}</dt><dd><a href="../number/{b}.html">{B['name']}</a>（{B['kw']}）</dd></dl>
 <h2>ふたりの関係のよいところ</h2><p>{good}</p>
 <h2>すれ違いやすいところ</h2><p>{bad}</p>
+{MID_CTA}
 <h2>うまくいくコツ</h2><ul>{tips}</ul>
 <h2>恋愛・結婚</h2><p>{love}</p>
 <h2>仕事・友情</h2><p>{work}</p>

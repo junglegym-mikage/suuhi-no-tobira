@@ -168,6 +168,7 @@ footer.site a{color:var(--ink-soft)}
           <h3 id="r-year-h"></h3><p id="r-year"></p>
           <p><a id="r-year-more" href="2026/index.html">2026年の恋愛・仕事・金運を読む →</a></p>
           <p><a id="r-more" href="number/index.html">恋愛・仕事・金運をくわしく読む →</a></p>
+          <p><a href="#pair" id="r-pair">気になる人との相性も無料でみる →</a></p>
 
           <div class="locked">
             <h3>詳しい鑑定書（PDF・約11ページ）</h3>
@@ -340,6 +341,7 @@ $("diag").addEventListener("submit",e=>{
     if(typeof gtag==="function")gtag("event","pair_diagnosis");
     location.href=`compat/${a}-${b}.html`});
 })();
+$("r-pair").addEventListener("click",e=>{e.preventDefault();$("mode-pair").click();$("top").scrollIntoView()});
 // 決済リンクが設定されたら有効化
 const PAYMENT_LINK="https://suuhinotobira.stores.jp/items/6ad96e649e2872f0141245c3";
 if(PAYMENT_LINK){const b=$("buy");b.href=PAYMENT_LINK;b.removeAttribute("aria-disabled");b.textContent="鑑定書を申し込む";b.nextElementSibling.textContent="お申し込みはSTORESのショップで受け付けています。注文時の備考欄に生年月日とお名前のローマ字をご記入ください。";}
