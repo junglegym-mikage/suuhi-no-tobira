@@ -7,7 +7,7 @@
   {"keyword": "個人年数 1 始まりの年 2027", "intent": "2027年が始まりの年の人", "priority": 2, "status": "published", "due": "2026-12-15", "slug": "personal-year-1-2027", "date": "2026-11-25", "links": ["../2027/1.html"]},
   {"keyword": "マスターナンバー 意味", "intent": "11・22・33の意味と特徴", "priority": 2, "status": "published", "slug": "master-number", "date": "2026-12-02", "links": ["../number/11.html", "../number/22.html", "../number/33.html"]},
   {"keyword": "ライフパスナンバー 運命数 違い", "intent": "呼び方の違いを知りたい", "priority": 3, "status": "todo"},
-  {"keyword": "数秘術 相性 恋愛", "intent": "恋人・好きな人との相性の見方", "priority": 2, "status": "todo", "links": ["../compat/index.html"]},
+  {"keyword": "数秘術 相性 恋愛", "intent": "恋人・好きな人との相性の見方", "priority": 2, "status": "published", "links": ["../compat/index.html"], "slug": "compatibility-love", "date": "2026-12-09"},
   {"keyword": "数秘術 相性 結婚", "intent": "結婚相手との相性", "priority": 3, "status": "todo"},
   {"keyword": "数秘術 当たる", "intent": "数秘術は当たるのか・どう付き合うか", "priority": 3, "status": "todo"},
   {"keyword": "数秘術とは", "intent": "数秘術の成り立ちと基本", "priority": 2, "status": "todo"},
@@ -23,6 +23,7 @@
   {"keyword": "数秘術 バレンタイン 相性", "intent": "季節もの（2月）", "priority": 3, "status": "todo", "due": "2027-01-25"},
   {"keyword": "ユニバーサルイヤー 2027 意味", "intent": "その年全体の数字（2027＝11/2）の読み方", "priority": 4, "status": "todo"},
   {"keyword": "個人年数 8 過ごし方", "intent": "実りの年（2027年は誕生月日の合計が6の人）にすること", "priority": 4, "status": "todo"},
-  {"keyword": "個人年数 2 育てる年 2027", "intent": "2027年が育てる年の人（2026年が1だった人・誕生月日の合計が9）", "priority": 4, "status": "todo"}
+  {"keyword": "個人年数 2 育てる年 2027", "intent": "2027年が育てる年の人（2026年が1だった人・誕生月日の合計が9）", "priority": 4, "status": "todo"},
+  {"keyword": "数秘術 相性 悪い 対処", "intent": "相性が悪いと出たときの受けとめ方・付き合い方", "priority": 4, "status": "todo", "links": ["../compat/index.html"]}
  ]
 }
