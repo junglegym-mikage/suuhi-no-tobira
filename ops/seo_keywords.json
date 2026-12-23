@@ -10,7 +10,7 @@
   {"keyword": "数秘術 相性 恋愛", "intent": "恋人・好きな人との相性の見方", "priority": 2, "status": "published", "links": ["../compat/index.html"], "slug": "compatibility-love", "date": "2026-12-09"},
   {"keyword": "数秘術 相性 結婚", "intent": "結婚相手との相性", "priority": 3, "status": "todo"},
   {"keyword": "数秘術 当たる", "intent": "数秘術は当たるのか・どう付き合うか", "priority": 3, "status": "todo"},
-  {"keyword": "数秘術とは", "intent": "数秘術の成り立ちと基本", "priority": 2, "status": "todo"},
+  {"keyword": "数秘術とは", "intent": "数秘術の成り立ちと基本", "priority": 2, "status": "published", "slug": "what-is-numerology", "date": "2026-12-23", "links": ["../number/index.html"]},
   {"keyword": "誕生日 数字 意味", "intent": "生まれた日（1〜31日）の数字の意味", "priority": 2, "status": "todo"},
   {"keyword": "数秘術 仕事 向いている", "intent": "運命数別の向いている仕事・働き方", "priority": 3, "status": "todo"},
   {"keyword": "数秘術 金運", "intent": "運命数別のお金との付き合い方", "priority": 3, "status": "todo"},
