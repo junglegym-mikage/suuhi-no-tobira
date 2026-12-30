@@ -20,10 +20,11 @@
   {"keyword": "数秘術 カレンダー 月運", "intent": "月ごとの運気（個人月数）の出し方", "priority": 3, "status": "todo"},
   {"keyword": "運命数 同じ 夫婦", "intent": "同じ数字どうしのカップル", "priority": 4, "status": "todo"},
   {"keyword": "数秘術 9年周期", "intent": "9年サイクルの考え方", "priority": 3, "status": "todo"},
-  {"keyword": "数秘術 バレンタイン 相性", "intent": "季節もの（2月）", "priority": 3, "status": "todo", "due": "2027-01-25"},
+  {"keyword": "数秘術 バレンタイン 相性", "intent": "季節もの（2月）", "priority": 3, "status": "published", "due": "2027-01-25", "slug": "valentine-compatibility", "date": "2026-12-30", "links": ["compatibility-love.html", "../compat/index.html", "../2027/index.html"]},
   {"keyword": "ユニバーサルイヤー 2027 意味", "intent": "その年全体の数字（2027＝11/2）の読み方", "priority": 4, "status": "todo"},
   {"keyword": "個人年数 8 過ごし方", "intent": "実りの年（2027年は誕生月日の合計が6の人）にすること", "priority": 4, "status": "todo"},
   {"keyword": "個人年数 2 育てる年 2027", "intent": "2027年が育てる年の人（2026年が1だった人・誕生月日の合計が9）", "priority": 4, "status": "todo"},
-  {"keyword": "数秘術 相性 悪い 対処", "intent": "相性が悪いと出たときの受けとめ方・付き合い方", "priority": 4, "status": "todo", "links": ["../compat/index.html"]}
+  {"keyword": "数秘術 相性 悪い 対処", "intent": "相性が悪いと出たときの受けとめ方・付き合い方", "priority": 4, "status": "todo", "links": ["../compat/index.html"]},
+  {"keyword": "数秘術 ホワイトデー お返し", "intent": "季節もの（3月）・相手の運命数別のお返しの考え方", "priority": 4, "status": "todo", "due": "2027-02-20"}
  ]
 }
